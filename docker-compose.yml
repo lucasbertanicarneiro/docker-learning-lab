@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=meubanco
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+    networks:
+         - rede901
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=meubanco
+    networks:
+         - rede901
+    volumes:
+         - volume901:/var/lib/postgresql/data
+
+networks:
+    rede901:
+      driver: bridge
+
+volumes:
+  volume901:
